@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio | Nuestro Blog</title>
+    <title>Nuestro Blog</title>
 </head>
 <body>
 
@@ -15,22 +15,30 @@
     <main>
         <h2>Últimas publicaciones</h2>
 
-        {% for post in publicaciones %}
+        {% for publicacion in publicaciones %}
             <article>
-                <h3>{{ post.titulo }}</h3>
-                <h4>{{ post.subtitulo }}</h4>
+                <h3>{{ publicacion.titulo }}</h3>
+                <h4>{{ publicacion.subtitulo }}</h4>
 
-                {% if post.imagen %}
-                    <img src="{{ post.imagen.url }}"
-                         alt="{{ post.titulo }}"
+                {% if publicacion.imagen %}
+                    <img src="{{ publicacion.imagen.url }}"
+                         alt="{{ publicacion.titulo }}"
                          width="300">
                 {% endif %}
 
-                <p>{{ post.contenido|truncatewords:30 }}</p>
-                <p>Autor: {{ post.autor.username }}</p>
-                <p>Publicado: {{ post.fecha_creacion|date:"d/m/Y" }}</p>
+                <p>{{ publicacion.contenido|truncatewords:30 }}</p>
+
+                <p>Autor: {{ publicacion.autor.username }}</p>
+
+                <p>Publicado: {{ publicacion.fecha_creacion|date:"d/m/Y" }}</p>
+
+                <a href="{% url 'detalle' publicacion.pk %}">
+                    Leer más
+                </a>
             </article>
+
             <hr>
+
         {% empty %}
             <p>Todavía no hay publicaciones disponibles.</p>
         {% endfor %}

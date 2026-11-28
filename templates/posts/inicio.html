@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Nuestro Blog</title>
+</head>
+<body>
+
+    <header>
+        <h1>Nuestro Blog</h1>
+        <p>Un espacio para compartir ideas y conocimientos.</p>
+    </header>
+
+    <main>
+        <h2>Últimas publicaciones</h2>
+
+        {% for post in publicaciones %}
+            <article>
+                <h3>{{ post.titulo }}</h3>
+                <h4>{{ post.subtitulo }}</h4>
+
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}"
+                         alt="{{ post.titulo }}"
+                         width="300">
+                {% endif %}
+
+                <p>{{ post.contenido|truncatewords:30 }}</p>
+                <p>Autor: {{ post.autor.username }}</p>
+                <p>Publicado: {{ post.fecha_creacion|date:"d/m/Y" }}</p>
+            </article>
+            <hr>
+        {% empty %}
+            <p>Todavía no hay publicaciones disponibles.</p>
+        {% endfor %}
+
+    </main>
+
+    <footer>
+        <p>Proyecto final Python - Coderhouse</p>
+    </footer>
+
+</body>
+</html>

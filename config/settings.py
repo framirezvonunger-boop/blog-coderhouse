@@ -1,3 +1,4 @@
+"""Configuración general del proyecto Django."""
 
 from pathlib import Path
 from decouple import config, Csv
@@ -27,6 +28,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "posts.apps.PostsConfig",
 ]
 
 

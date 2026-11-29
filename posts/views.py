@@ -132,3 +132,20 @@ def registrar(request):
         "registration/registro.html",
         {"formulario": formulario},
     )
+
+
+@login_required
+def perfil(request):
+    """Muestra la información del usuario autenticado."""
+    total_publicaciones = Post.objects.filter(
+        autor=request.user
+    ).count()
+
+    return render(
+        request,
+        "registration/perfil.html",
+        {
+            "usuario": request.user,
+            "total_publicaciones": total_publicaciones,
+        },
+    )

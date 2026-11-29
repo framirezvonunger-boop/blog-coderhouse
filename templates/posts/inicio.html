@@ -21,6 +21,12 @@
                     Crear publicación
                 </a>
 
+                |
+
+                <a href="{% url 'perfil' %}">
+                    Mi perfil
+                </a>
+
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button type="submit">Cerrar sesión</button>
@@ -84,3 +90,4 @@
 
 </body>
 </html>
+

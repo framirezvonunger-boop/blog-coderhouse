@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | Nuestro Blog</title>
+</head>
+<body>
+
+    <header>
+        <h1>Mi perfil</h1>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Volver al inicio</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h2>Información personal</h2>
+
+        <p><strong>Nombre de usuario:</strong>
+            {{ usuario.username }}
+        </p>
+
+        <p><strong>Nombre:</strong>
+            {{ usuario.first_name|default:"No registrado" }}
+        </p>
+
+        <p><strong>Apellido:</strong>
+            {{ usuario.last_name|default:"No registrado" }}
+        </p>
+
+        <p><strong>Correo electrónico:</strong>
+            {{ usuario.email|default:"No registrado" }}
+        </p>
+
+        <p><strong>Fecha de registro:</strong>
+            {{ usuario.date_joined|date:"d/m/Y" }}
+        </p>
+
+        <hr>
+
+        <h2>Mi actividad en el blog</h2>
+
+        <p><strong>Total de publicaciones:</strong>
+            {{ total_publicaciones }}
+        </p>
+
+        <a href="{% url 'crear' %}">Crear publicación</a>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>Proyecto final Python - Coderhouse</p>
+    </footer>
+
+</body>
+</html>
+

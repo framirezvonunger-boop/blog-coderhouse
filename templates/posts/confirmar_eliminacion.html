@@ -1,46 +1,28 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eliminar publicación | Nuestro Blog</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block titulo %}Eliminar publicación | Nuestro Blog{% endblock %}
 
-    <header>
-        <h1>Eliminar publicación</h1>
-        <a href="{% url 'inicio' %}">Volver al inicio</a>
-    </header>
+{% block contenido %}
 
-    <main>
+    <h2>Confirmar eliminación</h2>
 
-        <h2>Confirmar eliminación</h2>
+    <p>¿Estás seguro de que deseas eliminar la siguiente publicación?</p>
 
-        <p>¿Estás seguro de que deseas eliminar la siguiente publicación?</p>
+    <h3>{{ publicacion.titulo }}</h3>
 
-        <h3>{{ publicacion.titulo }}</h3>
+    <p>Esta acción no se puede deshacer.</p>
 
-        <p>Esta acción no se puede deshacer.</p>
+    <form method="post">
 
-        <form method="post">
+        {% csrf_token %}
 
-            {% csrf_token %}
+        <button type="submit">Confirmar eliminación</button>
 
-            <button type="submit">Confirmar eliminación</button>
+        <a href="{% url 'detalle' publicacion.pk %}">
+            Cancelar
+        </a>
 
-            <a href="{% url 'detalle' publicacion.pk %}">
-                Cancelar
-            </a>
+    </form>
 
-        </form>
-
-    </main>
-
-    <footer>
-        <p>Proyecto final Python - Coderhouse</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

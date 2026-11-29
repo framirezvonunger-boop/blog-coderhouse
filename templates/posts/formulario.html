@@ -1,65 +1,49 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
+{% extends "base.html" %}
+
+{% block titulo %}
+    {% if publicacion %}
+        Editar publicación
+    {% else %}
+        Crear publicación
+    {% endif %}
+    | Nuestro Blog
+{% endblock %}
+
+{% block contenido %}
+
+    <h2>
         {% if publicacion %}
             Editar publicación
         {% else %}
             Crear publicación
         {% endif %}
-    </title>
-</head>
+    </h2>
 
-<body>
+    <form method="post" enctype="multipart/form-data">
 
-    <header>
-        <h1>
-            {% if publicacion %}
-                Editar publicación
-            {% else %}
-                Crear publicación
-            {% endif %}
-        </h1>
+        {% csrf_token %}
 
-        <a href="{% url 'inicio' %}">Volver al inicio</a>
-    </header>
+        {{ formulario.as_p }}
 
-    <main>
+        {% if publicacion %}
 
-        <form method="post" enctype="multipart/form-data">
+            <button type="submit">Guardar cambios</button>
 
-            {% csrf_token %}
+            <a href="{% url 'detalle' publicacion.pk %}">
+                Cancelar
+            </a>
 
-            {{ formulario.as_p }}
+        {% else %}
 
-            {% if publicacion %}
+            <button type="submit">Guardar publicación</button>
 
-                <button type="submit">Guardar cambios</button>
+            <a href="{% url 'inicio' %}">
+                Cancelar
+            </a>
 
-                <a href="{% url 'detalle' publicacion.pk %}">
-                    Cancelar
-                </a>
+        {% endif %}
 
-            {% else %}
+    </form>
 
-                <button type="submit">Guardar publicación</button>
-
-                <a href="{% url 'inicio' %}">
-                    Cancelar
-                </a>
-
-            {% endif %}
-
-        </form>
-
-    </main>
-
-    <footer>
-        <p>Proyecto final Python - Coderhouse</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

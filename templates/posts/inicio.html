@@ -1,100 +1,38 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestro Blog</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <header>
-        <h1>Nuestro Blog</h1>
-        <p>Un espacio para compartir ideas y conocimientos.</p>
+{% block titulo %}Inicio | Nuestro Blog{% endblock %}
 
-        <nav>
-            <a href="{% url 'inicio' %}">Inicio</a>
+{% block contenido %}
 
-            |
+    <h2>Últimas publicaciones</h2>
 
-            <a href="{% url 'acerca_de_mi' %}">Acerca de mí</a>
+    {% for publicacion in publicaciones %}
+        <article>
+            <h3>{{ publicacion.titulo }}</h3>
+            <h4>{{ publicacion.subtitulo }}</h4>
 
-            |
-
-            {% if user.is_authenticated %}
-
-                <p>¡Bienvenido, {{ user.username }}!</p>
-
-                <a href="{% url 'crear' %}">
-                    Crear publicación
-                </a>
-
-                |
-
-                <a href="{% url 'perfil' %}">
-                    Mi perfil
-                </a>
-
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button type="submit">Cerrar sesión</button>
-                </form>
-
-            {% else %}
-
-                <a href="{% url 'login' %}">
-                    Iniciar sesión
-                </a>
-
-                |
-
-                <a href="{% url 'registrar' %}">
-                    Registrarse
-                </a>
-
+            {% if publicacion.imagen %}
+                <img src="{{ publicacion.imagen.url }}"
+                     alt="{{ publicacion.titulo }}"
+                     width="300">
             {% endif %}
-        </nav>
 
-    </header>
+            <p>{{ publicacion.contenido|truncatewords:30 }}</p>
 
-    <hr>
+            <p>Autor: {{ publicacion.autor.username }}</p>
 
-    <main>
-        <h2>Últimas publicaciones</h2>
+            <p>Publicado: {{ publicacion.fecha_creacion|date:"d/m/Y" }}</p>
 
-        {% for publicacion in publicaciones %}
-            <article>
-                <h3>{{ publicacion.titulo }}</h3>
-                <h4>{{ publicacion.subtitulo }}</h4>
+            <a href="{% url 'detalle' publicacion.pk %}">
+                Leer más
+            </a>
+        </article>
 
-                {% if publicacion.imagen %}
-                    <img src="{{ publicacion.imagen.url }}"
-                         alt="{{ publicacion.titulo }}"
-                         width="300">
-                {% endif %}
+        <hr>
 
-                <p>{{ publicacion.contenido|truncatewords:30 }}</p>
+    {% empty %}
+        <p>Todavía no hay publicaciones disponibles.</p>
+    {% endfor %}
 
-                <p>Autor: {{ publicacion.autor.username }}</p>
-
-                <p>Publicado: {{ publicacion.fecha_creacion|date:"d/m/Y" }}</p>
-
-                <a href="{% url 'detalle' publicacion.pk %}">
-                    Leer más
-                </a>
-            </article>
-
-            <hr>
-
-        {% empty %}
-            <p>Todavía no hay publicaciones disponibles.</p>
-        {% endfor %}
-
-    </main>
-
-    <footer>
-        <p>Proyecto final Python - Coderhouse</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

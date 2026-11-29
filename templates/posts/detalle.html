@@ -1,62 +1,45 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ publicacion.titulo }} | Nuestro Blog</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <header>
-        <h1>Nuestro Blog</h1>
-        <nav>
-            <a href="{% url 'inicio' %}">Volver al inicio</a>
-        </nav>
-    </header>
+{% block titulo %}{{ publicacion.titulo }} | Nuestro Blog{% endblock %}
 
-    <main>
-        <article>
-            <h2>{{ publicacion.titulo }}</h2>
-            <h3>{{ publicacion.subtitulo }}</h3>
+{% block contenido %}
 
-            <p>Autor: {{ publicacion.autor.username }}</p>
-            <p>Publicado: {{ publicacion.fecha_creacion|date:"d/m/Y" }}</p>
+    <article>
+        <h2>{{ publicacion.titulo }}</h2>
+        <h3>{{ publicacion.subtitulo }}</h3>
 
-            {% if publicacion.imagen %}
-                <img src="{{ publicacion.imagen.url }}"
-                     alt="{{ publicacion.titulo }}"
-                     width="400">
-            {% endif %}
+        <p>Autor: {{ publicacion.autor.username }}</p>
+        <p>Publicado: {{ publicacion.fecha_creacion|date:"d/m/Y" }}</p>
 
-            <div>
-                {{ publicacion.contenido|linebreaks }}
-            </div>
+        {% if publicacion.imagen %}
+            <img src="{{ publicacion.imagen.url }}"
+                 alt="{{ publicacion.titulo }}"
+                 width="400">
+        {% endif %}
 
-            {% if user.is_authenticated and user == publicacion.autor %}
+        <div>
+            {{ publicacion.contenido|linebreaks }}
+        </div>
 
-                <a href="{% url 'editar' publicacion.pk %}">
-                    Editar publicación
-                </a>
+        {% if user.is_authenticated and user == publicacion.autor %}
 
-                |
+            <a href="{% url 'editar' publicacion.pk %}">
+                Editar publicación
+            </a>
 
-                <a href="{% url 'eliminar' publicacion.pk %}">
-                    Eliminar publicación
-                </a>
+            |
 
-            {% endif %}
+            <a href="{% url 'eliminar' publicacion.pk %}">
+                Eliminar publicación
+            </a>
 
-        </article>
+        {% endif %}
 
-        <hr>
+    </article>
 
-        <a href="{% url 'inicio' %}">Volver a las publicaciones</a>
-    </main>
+    <hr>
 
-    <footer>
-        <p>Proyecto final Python - Coderhouse</p>
-    </footer>
+    <a href="{% url 'inicio' %}">Volver a las publicaciones</a>
 
-</body>
-</html>
+{% endblock %}

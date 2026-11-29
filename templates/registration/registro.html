@@ -1,45 +1,29 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro | Nuestro Blog</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <header>
-        <h1>Crear una cuenta</h1>
+{% block titulo %}Registro | Nuestro Blog{% endblock %}
 
-        <nav>
-            <a href="{% url 'inicio' %}">Volver al inicio</a>
-        </nav>
-    </header>
+{% block contenido %}
 
-    <main>
-        <h2>Registro de nuevos usuarios</h2>
+    <h2>Registro de nuevos usuarios</h2>
 
-        <p>Completa el formulario para formar parte de nuestro blog.</p>
+    <p>Completa el formulario para formar parte de nuestro blog.</p>
 
-        <form method="post">
-            {% csrf_token %}
+    <form method="post">
 
-            {{ formulario.as_p }}
+        {% csrf_token %}
 
-            <button type="submit">Registrarse</button>
-        </form>
+        {{ formulario.as_p }}
 
-        <hr>
+        <button type="submit">Registrarse</button>
 
-        <p>
-            ¿Ya tienes una cuenta?
-            <a href="{% url 'login' %}">Iniciar sesión</a>
-        </p>
-    </main>
+    </form>
 
-    <footer>
-        <p>Proyecto final Python - Coderhouse</p>
-    </footer>
+    <hr>
 
-</body>
-</html>
+    <p>
+        ¿Ya tienes una cuenta?
+        <a href="{% url 'login' %}">Iniciar sesión</a>
+    </p>
+
+{% endblock %}

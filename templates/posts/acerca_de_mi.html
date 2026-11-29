@@ -1,103 +1,83 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acerca de mí | Nuestro Blog</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <header>
-        <h1>Acerca de mí</h1>
+{% block titulo %}Acerca de mí | Nuestro Blog{% endblock %}
 
-        <nav>
-            <a href="{% url 'inicio' %}">Volver al inicio</a>
-        </nav>
-    </header>
+{% block contenido %}
 
-    <hr>
+    <h2>Acerca de mí</h2>
 
-    <main>
-        <section>
-            <h2>Sobre la autora</h2>
+    <section>
+        <h3>Sobre la autora</h3>
 
-            <p>
-                Mi nombre es Francisca Ramírez von Unger.
-                Soy Ingeniera en Administración, con mención
-                en Finanzas, titulada de Duoc UC.
-            </p>
+        <p>
+            Mi nombre es Francisca Ramírez von Unger.
+            Soy Ingeniera en Administración, con mención
+            en Finanzas, titulada de Duoc UC.
+        </p>
 
-            <p>
-                Mi experiencia profesional está relacionada
-                con el sector financiero, el control de operaciones,
-                el análisis de información y la mejora de procesos.
-            </p>
+        <p>
+            Mi experiencia profesional está relacionada
+            con el sector financiero, el control de operaciones,
+            el análisis de información y la mejora de procesos.
+        </p>
 
-            <p>
-                Me interesa integrar las finanzas con la tecnología,
-                el análisis de datos y la automatización para
-                desarrollar soluciones que faciliten la toma
-                de decisiones.
-            </p>
-        </section>
-
-        <hr>
-
-        <section>
-            <h2>Sobre este proyecto</h2>
-
-            <p>
-                Nuestro Blog nace como parte del proyecto final
-                del curso de Python de Coderhouse.
-            </p>
-
-            <p>
-                Su propósito es ofrecer un espacio digital donde
-                los usuarios puedan compartir ideas, experiencias
-                y conocimientos mediante publicaciones, además
-                de administrar sus cuentas personales.
-            </p>
-        </section>
-
-        <hr>
-
-        <section>
-            <h2>Tecnologías utilizadas</h2>
-
-            <ul>
-                <li>Python</li>
-                <li>Django</li>
-                <li>HTML5</li>
-                <li>SQLite</li>
-                <li>Git y GitHub</li>
-                <li>Visual Studio Code</li>
-            </ul>
-        </section>
-
-        <hr>
-
-        <section>
-            <h2>Mi motivación</h2>
-
-            <p>
-                Creo en el aprendizaje continuo y en la capacidad
-                de la tecnología para transformar ideas en
-                soluciones prácticas que generen valor.
-            </p>
-
-            <p>
-                Este proyecto representa un paso más en mi
-                formación y desarrollo profesional.
-            </p>
-        </section>
-    </main>
+        <p>
+            Me interesa integrar las finanzas con la tecnología,
+            el análisis de datos y la automatización para
+            desarrollar soluciones que faciliten la toma
+            de decisiones.
+        </p>
+    </section>
 
     <hr>
 
-    <footer>
-        <p>Proyecto final Python - Coderhouse</p>
-    </footer>
+    <section>
+        <h3>Sobre este proyecto</h3>
 
-</body>
-</html>
+        <p>
+            Nuestro Blog nace como parte del proyecto final
+            del curso de Python de Coderhouse.
+        </p>
+
+        <p>
+            Su propósito es ofrecer un espacio digital donde
+            los usuarios puedan compartir ideas, experiencias
+            y conocimientos mediante publicaciones, además
+            de administrar sus cuentas personales.
+        </p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h3>Tecnologías utilizadas</h3>
+
+        <ul>
+            <li>Python</li>
+            <li>Django</li>
+            <li>HTML5</li>
+            <li>SQLite</li>
+            <li>Git y GitHub</li>
+            <li>Visual Studio Code</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <section>
+        <h3>Mi motivación</h3>
+
+        <p>
+            Creo en el aprendizaje continuo y en la capacidad
+            de la tecnología para transformar ideas en
+            soluciones prácticas que generen valor.
+        </p>
+
+        <p>
+            Este proyecto representa un paso más en mi
+            formación y desarrollo profesional.
+        </p>
+    </section>
+
+{% endblock %}

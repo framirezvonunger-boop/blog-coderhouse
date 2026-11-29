@@ -7,6 +7,7 @@ from . import views
 
 urlpatterns = [
     path("", views.inicio, name="inicio"),
+    path("about/", views.acerca_de_mi, name="acerca_de_mi"),
     path("posts/crear/", views.crear, name="crear"),
     path("posts/<int:pk>/", views.detalle, name="detalle"),
     path("posts/<int:pk>/editar/", views.editar, name="editar"),

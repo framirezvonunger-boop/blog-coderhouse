@@ -22,6 +22,11 @@ def inicio(request):
     )
 
 
+def acerca_de_mi(request):
+    """Muestra la información de la autora y del proyecto."""
+    return render(request, "posts/acerca_de_mi.html")
+
+
 def detalle(request, pk):
     """Muestra el detalle de una publicación."""
     publicacion = get_object_or_404(Post, pk=pk)

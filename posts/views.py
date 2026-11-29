@@ -1,7 +1,9 @@
+
 """Vistas de la aplicación de publicaciones."""
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 
 from .models import Post
 from .forms import PostForm
@@ -49,4 +51,37 @@ def crear(request):
         request,
         "posts/formulario.html",
         {"formulario": formulario},
+    )
+
+
+@login_required
+def editar(request, pk):
+    """Permite al autor editar su publicación."""
+    publicacion = get_object_or_404(Post, pk=pk)
+
+    if publicacion.autor != request.user:
+        raise PermissionDenied
+
+    if request.method == "POST":
+        formulario = PostForm(
+            request.POST,
+            request.FILES,
+            instance=publicacion,
+        )
+
+        if formulario.is_valid():
+            formulario.save()
+
+            return redirect("detalle", pk=publicacion.pk)
+
+    else:
+        formulario = PostForm(instance=publicacion)
+
+    return render(
+        request,
+        "posts/formulario.html",
+        {
+            "formulario": formulario,
+            "publicacion": publicacion,
+        },
     )

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -31,6 +32,14 @@
             <div>
                 {{ publicacion.contenido|linebreaks }}
             </div>
+
+            {% if user.is_authenticated and user == publicacion.autor %}
+
+                <a href="{% url 'editar' publicacion.pk %}">
+                    Editar publicación
+                </a>
+
+            {% endif %}
 
         </article>
 

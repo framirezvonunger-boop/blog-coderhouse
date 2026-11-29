@@ -1,15 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de publicación</title>
+    <title>
+        {% if publicacion %}
+            Editar publicación
+        {% else %}
+            Crear publicación
+        {% endif %}
+    </title>
 </head>
 
 <body>
 
     <header>
-        <h1>Formulario de publicación</h1>
+        <h1>
+            {% if publicacion %}
+                Editar publicación
+            {% else %}
+                Crear publicación
+            {% endif %}
+        </h1>
+
         <a href="{% url 'inicio' %}">Volver al inicio</a>
     </header>
 
@@ -21,9 +35,23 @@
 
             {{ formulario.as_p }}
 
-            <button type="submit">Guardar publicación</button>
+            {% if publicacion %}
 
-            <a href="{% url 'inicio' %}">Cancelar</a>
+                <button type="submit">Guardar cambios</button>
+
+                <a href="{% url 'detalle' publicacion.pk %}">
+                    Cancelar
+                </a>
+
+            {% else %}
+
+                <button type="submit">Guardar publicación</button>
+
+                <a href="{% url 'inicio' %}">
+                    Cancelar
+                </a>
+
+            {% endif %}
 
         </form>
 

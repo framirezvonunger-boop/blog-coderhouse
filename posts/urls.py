@@ -11,4 +11,5 @@ urlpatterns = [
     path("posts/crear/", views.crear, name="crear"),
     path("posts/<int:pk>/", views.detalle, name="detalle"),
     path("posts/<int:pk>/editar/", views.editar, name="editar"),
+    path("posts/<int:pk>/eliminar/", views.eliminar, name="eliminar"),
 ]

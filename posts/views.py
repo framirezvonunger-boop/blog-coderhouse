@@ -4,6 +4,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.views.decorators.http import require_http_methods
 
 from .models import Post
 from .forms import PostForm
@@ -84,4 +85,25 @@ def editar(request, pk):
             "formulario": formulario,
             "publicacion": publicacion,
         },
+    )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def eliminar(request, pk):
+    """Permite al autor eliminar su publicación."""
+    publicacion = get_object_or_404(Post, pk=pk)
+
+    if publicacion.autor != request.user:
+        raise PermissionDenied
+
+    if request.method == "POST":
+        publicacion.delete()
+
+        return redirect("inicio")
+
+    return render(
+        request,
+        "posts/confirmar_eliminacion.html",
+        {"publicacion": publicacion},
     )

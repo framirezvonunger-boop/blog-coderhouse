@@ -3,6 +3,7 @@
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import PermissionDenied
 from django.views.decorators.http import require_http_methods
 
@@ -106,4 +107,28 @@ def eliminar(request, pk):
         request,
         "posts/confirmar_eliminacion.html",
         {"publicacion": publicacion},
+    )
+
+
+@require_http_methods(["GET", "POST"])
+def registrar(request):
+    """Permite registrar nuevos usuarios en el blog."""
+    if request.user.is_authenticated:
+        return redirect("inicio")
+
+    if request.method == "POST":
+        formulario = UserCreationForm(request.POST)
+
+        if formulario.is_valid():
+            formulario.save()
+
+            return redirect("login")
+
+    else:
+        formulario = UserCreationForm()
+
+    return render(
+        request,
+        "registration/registro.html",
+        {"formulario": formulario},
     )

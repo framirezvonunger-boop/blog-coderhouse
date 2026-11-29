@@ -2,7 +2,6 @@
 """Rutas de la aplicación de publicaciones."""
 
 from django.urls import path
-
 from . import views
 
 
@@ -12,4 +11,5 @@ urlpatterns = [
     path("posts/<int:pk>/", views.detalle, name="detalle"),
     path("posts/<int:pk>/editar/", views.editar, name="editar"),
     path("posts/<int:pk>/eliminar/", views.eliminar, name="eliminar"),
+    path("accounts/registro/", views.registrar, name="registrar"),
 ]

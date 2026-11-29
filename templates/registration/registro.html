@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Nuestro Blog</title>
+</head>
+<body>
+
+    <header>
+        <h1>Crear una cuenta</h1>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Volver al inicio</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Registro de nuevos usuarios</h2>
+
+        <p>Completa el formulario para formar parte de nuestro blog.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ formulario.as_p }}
+
+            <button type="submit">Registrarse</button>
+        </form>
+
+        <hr>
+
+        <p>
+            ¿Ya tienes una cuenta?
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+        </p>
+    </main>
+
+    <footer>
+        <p>Proyecto final Python - Coderhouse</p>
+    </footer>
+
+</body>
+</html>

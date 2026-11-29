@@ -8,7 +8,7 @@ from django.core.exceptions import PermissionDenied
 from django.views.decorators.http import require_http_methods
 
 from .models import Post
-from .forms import PostForm
+from .forms import PostForm, PerfilForm
 
 
 def inicio(request):
@@ -149,3 +149,29 @@ def perfil(request):
             "total_publicaciones": total_publicaciones,
         },
     )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def editar_perfil(request):
+    """Permite al usuario editar su información personal."""
+    if request.method == "POST":
+        formulario = PerfilForm(
+            request.POST,
+            instance=request.user,
+        )
+
+        if formulario.is_valid():
+            formulario.save()
+
+            return redirect("perfil")
+
+    else:
+        formulario = PerfilForm(instance=request.user)
+
+    return render(
+        request,
+        "registration/editar_perfil.html",
+        {"formulario": formulario},
+    )
+

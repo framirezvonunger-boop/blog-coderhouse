@@ -174,4 +174,3 @@ def editar_perfil(request):
         "registration/editar_perfil.html",
         {"formulario": formulario},
     )
-

@@ -15,4 +15,3 @@ urlpatterns = [
     path("accounts/perfil/", views.perfil, name="perfil"),
     path("accounts/perfil/editar/", views.editar_perfil, name="editar_perfil"),
 ]
-

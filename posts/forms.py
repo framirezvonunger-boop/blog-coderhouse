@@ -1,8 +1,7 @@
-
 """Formularios de la aplicación de publicaciones."""
 
 from django import forms
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 
 from .models import Post
 
@@ -29,7 +28,7 @@ class PerfilForm(forms.ModelForm):
     class Meta:
         """Configuración del formulario de perfil."""
 
-        model = User
+        model = get_user_model()
 
         fields = [
             "first_name",
@@ -42,4 +41,3 @@ class PerfilForm(forms.ModelForm):
             "last_name": "Apellido",
             "email": "Correo electrónico",
         }
-

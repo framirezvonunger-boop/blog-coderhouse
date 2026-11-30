@@ -5,79 +5,214 @@
 
 {% block contenido %}
 
-    <h2>Acerca de mí</h2>
+<section class="about-section">
 
-    <section>
-        <h3>Sobre la autora</h3>
+    <header class="about-hero">
 
-        <p>
-            Mi nombre es Francisca Ramírez von Unger.
-            Soy Ingeniera en Administración, con mención
-            en Finanzas, titulada de Duoc UC.
+        <div class="about-avatar">
+            <svg width="40" height="40" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+            </svg>
+        </div>
+
+        <span class="hero-label">CONOCE A LA AUTORA</span>
+
+        <h2>Acerca de mí</h2>
+
+        <h3>Francisca Ramírez von Unger</h3>
+
+        <p class="about-profession">
+            Ingeniera en Administración, mención Finanzas
         </p>
 
-        <p>
-            Mi experiencia profesional está relacionada
-            con el sector financiero, el control de operaciones,
-            el análisis de información y la mejora de procesos.
+        <p class="about-intro">
+            Finanzas, análisis de datos, tecnología
+            y aprendizaje continuo.
         </p>
 
+    </header>
+
+    <div class="about-grid">
+
+        <section class="about-card">
+
+            <div class="profile-card-heading">
+
+                <div class="form-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <path d="m2 10 10-5 10 5-10 5Z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        <path d="M22 10v7"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3>Mi trayectoria profesional</h3>
+                    <p>Formación y experiencia.</p>
+                </div>
+
+            </div>
+
+            <p>
+                Soy Ingeniera en Administración, con mención
+                en Finanzas, titulada de Duoc UC.
+            </p>
+
+            <p>
+                Mi experiencia profesional está relacionada
+                con el sector financiero, el control de operaciones,
+                el análisis de información y la mejora de procesos.
+            </p>
+
+            <p>
+                Me interesa integrar las finanzas con la tecnología,
+                el análisis de datos y la automatización para
+                desarrollar soluciones que faciliten la toma
+                de decisiones.
+            </p>
+
+        </section>
+
+        <section class="about-card">
+
+            <div class="profile-card-heading">
+
+                <div class="form-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 7v14"/>
+                        <path d="M3 18V4c4-1 7 0 9 3 2-3 5-4 9-3v14c-4-1-7 0-9 3-2-3-5-4-9-3Z"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3>Sobre este proyecto</h3>
+                    <p>El propósito de Nuestro Blog.</p>
+                </div>
+
+            </div>
+
+            <p>
+                Nuestro Blog nace como parte del proyecto final
+                del curso de Python de Coderhouse.
+            </p>
+
+            <p>
+                Su propósito es ofrecer un espacio digital donde
+                los usuarios puedan compartir ideas, experiencias
+                y conocimientos mediante publicaciones, además
+                de administrar sus cuentas personales.
+            </p>
+
+            <div class="about-highlight">
+                <strong>Proyecto académico</strong>
+                <p>Desarrollo de una aplicación web con Python y Django.</p>
+            </div>
+
+        </section>
+
+        <section class="about-card">
+
+            <div class="profile-card-heading">
+
+                <div class="form-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <path d="m8 6-6 6 6 6"/>
+                        <path d="m16 6 6 6-6 6"/>
+                        <path d="m14 4-4 16"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3>Tecnologías utilizadas</h3>
+                    <p>Herramientas de desarrollo.</p>
+                </div>
+
+            </div>
+
+            <p>
+                Este proyecto integra diferentes tecnologías
+                para construir una aplicación web funcional,
+                organizada y adaptable.
+            </p>
+
+            <ul class="tech-list">
+                <li>Python</li>
+                <li>Django</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>SQLite</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Visual Studio Code</li>
+            </ul>
+
+        </section>
+
+        <section class="about-card">
+
+            <div class="profile-card-heading">
+
+                <div class="form-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="6"/>
+                        <circle cx="12" cy="12" r="2"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3>Mi motivación</h3>
+                    <p>Aprender, crecer y generar valor.</p>
+                </div>
+
+            </div>
+
+            <p>
+                Creo en el aprendizaje continuo y en la capacidad
+                de la tecnología para transformar ideas en
+                soluciones prácticas que generen valor.
+            </p>
+
+            <p>
+                Este proyecto representa un paso más en mi
+                formación y desarrollo profesional.
+            </p>
+
+        </section>
+
+    </div>
+
+    <div class="about-closing">
+
+        <h3>Gracias por visitar Nuestro Blog</h3>
+
         <p>
-            Me interesa integrar las finanzas con la tecnología,
-            el análisis de datos y la automatización para
-            desarrollar soluciones que faciliten la toma
-            de decisiones.
-        </p>
-    </section>
-
-    <hr>
-
-    <section>
-        <h3>Sobre este proyecto</h3>
-
-        <p>
-            Nuestro Blog nace como parte del proyecto final
-            del curso de Python de Coderhouse.
+            Un espacio para compartir, descubrir y aprender juntos.
         </p>
 
-        <p>
-            Su propósito es ofrecer un espacio digital donde
-            los usuarios puedan compartir ideas, experiencias
-            y conocimientos mediante publicaciones, además
-            de administrar sus cuentas personales.
-        </p>
-    </section>
+        <a href="{% url 'inicio' %}" class="btn btn-primary">
+            Explorar publicaciones
+            <span aria-hidden="true">→</span>
+        </a>
 
-    <hr>
+    </div>
 
-    <section>
-        <h3>Tecnologías utilizadas</h3>
-
-        <ul>
-            <li>Python</li>
-            <li>Django</li>
-            <li>HTML5</li>
-            <li>SQLite</li>
-            <li>Git y GitHub</li>
-            <li>Visual Studio Code</li>
-        </ul>
-    </section>
-
-    <hr>
-
-    <section>
-        <h3>Mi motivación</h3>
-
-        <p>
-            Creo en el aprendizaje continuo y en la capacidad
-            de la tecnología para transformar ideas en
-            soluciones prácticas que generen valor.
-        </p>
-
-        <p>
-            Este proyecto representa un paso más en mi
-            formación y desarrollo profesional.
-        </p>
-    </section>
+</section>
 
 {% endblock %}

@@ -12,38 +12,170 @@
 
 {% block contenido %}
 
-    <h2>
-        {% if publicacion %}
-            Editar publicación
-        {% else %}
-            Crear publicación
-        {% endif %}
-    </h2>
+<section class="form-section">
 
-    <form method="post" enctype="multipart/form-data">
+    <a href="{% if publicacion %}{% url 'detalle' publicacion.pk %}{% else %}{% url 'inicio' %}{% endif %}"
+       class="back-link">
+        <span aria-hidden="true">←</span>
+        Volver
+    </a>
 
-        {% csrf_token %}
+    <div class="form-card">
 
-        {{ formulario.as_p }}
+        <header class="form-header">
 
-        {% if publicacion %}
+            <div class="form-icon">
+                <svg width="26" height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="m16 13 4-4 2 2-4 4-3 1Z"/>
+                </svg>
+            </div>
 
-            <button type="submit">Guardar cambios</button>
+            <div class="form-heading">
 
-            <a href="{% url 'detalle' publicacion.pk %}">
-                Cancelar
-            </a>
+                {% if publicacion %}
 
-        {% else %}
+                    <h2>Editar publicación</h2>
+                    <p>Actualiza el contenido de tu publicación.</p>
 
-            <button type="submit">Guardar publicación</button>
+                {% else %}
 
-            <a href="{% url 'inicio' %}">
-                Cancelar
-            </a>
+                    <h2>Crear publicación</h2>
+                    <p>Comparte tus ideas con nuestra comunidad.</p>
 
-        {% endif %}
+                {% endif %}
 
-    </form>
+            </div>
+
+        </header>
+
+        <form method="post"
+              enctype="multipart/form-data"
+              class="styled-form">
+
+            {% csrf_token %}
+
+            {% if formulario.non_field_errors %}
+
+                <div class="form-errors" role="alert">
+                    {{ formulario.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+            {% for campo in formulario %}
+
+                <div class="form-group{% if campo.errors %} has-error{% endif %}">
+
+                    <div class="field-heading">
+
+                        <label for="{{ campo.id_for_label }}">
+                            {{ campo.label }}
+
+                            {% if campo.field.required %}
+                                <span class="required-mark">*</span>
+                            {% endif %}
+                        </label>
+
+                        {% if not campo.field.required %}
+                            <span class="optional-label">
+                                Opcional
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    {{ campo }}
+
+                    {% if campo.name == "imagen" %}
+
+                        <p class="field-help">
+                            Puedes agregar una imagen destacada
+                            o publicar solamente texto.
+                        </p>
+
+                    {% endif %}
+
+                    {% if campo.help_text %}
+
+                        <div class="field-help">
+                            {{ campo.help_text }}
+                        </div>
+
+                    {% endif %}
+
+                    {% if campo.errors %}
+
+                        <div class="field-errors" role="alert">
+                            {{ campo.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <p class="form-required-note">
+                <span class="required-mark">*</span>
+                Campos obligatorios.
+            </p>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+
+                    <svg width="18" height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/>
+                        <path d="M7 3v6h10V3"/>
+                        <path d="M7 21v-8h10v8"/>
+                    </svg>
+
+                    {% if publicacion %}
+                        Guardar cambios
+                    {% else %}
+                        Guardar publicación
+                    {% endif %}
+
+                </button>
+
+                {% if publicacion %}
+
+                    <a href="{% url 'detalle' publicacion.pk %}"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'inicio' %}"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
 
 {% endblock %}

@@ -5,41 +5,136 @@
 
 {% block contenido %}
 
-    <article>
-        <h2>{{ publicacion.titulo }}</h2>
-        <h3>{{ publicacion.subtitulo }}</h3>
+<section class="detail-section">
 
-        <p>Autor: {{ publicacion.autor.username }}</p>
-        <p>Publicado: {{ publicacion.fecha_creacion|date:"d/m/Y" }}</p>
+    <a href="{% url 'inicio' %}" class="back-link">
+        <span aria-hidden="true">←</span>
+        Volver a las publicaciones
+    </a>
+
+    <article class="article-detail">
+
+        <header class="article-header">
+
+            <span class="article-label">PUBLICACIÓN</span>
+
+            <h2 class="article-title">
+                {{ publicacion.titulo }}
+            </h2>
+
+            <p class="article-subtitle">
+                {{ publicacion.subtitulo }}
+            </p>
+
+            <div class="article-meta">
+
+                <div class="article-author">
+
+                    <div class="author-avatar">
+                        <svg width="22" height="22"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M20 21v-2a7 7 0 0 0-7-7h-2a7 7 0 0 0-7 7v2"/>
+                            <circle cx="12" cy="6" r="4"/>
+                        </svg>
+                    </div>
+
+                    <div class="author-info">
+                        <span class="meta-label">Autor</span>
+                        <strong>{{ publicacion.autor.username }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="article-date">
+                    <span class="meta-label">Publicado</span>
+                    <time datetime="{{ publicacion.fecha_creacion|date:'c' }}">
+                        {{ publicacion.fecha_creacion|date:"d/m/Y" }}
+                    </time>
+                </div>
+
+            </div>
+
+        </header>
 
         {% if publicacion.imagen %}
-            <img src="{{ publicacion.imagen.url }}"
-                 alt="{{ publicacion.titulo }}"
-                 width="400">
+
+            <figure class="article-image">
+                <img src="{{ publicacion.imagen.url }}"
+                     alt="{{ publicacion.titulo }}">
+            </figure>
+
         {% endif %}
 
-        <div>
+        <div class="article-content">
             {{ publicacion.contenido|linebreaks }}
         </div>
 
         {% if user.is_authenticated and user == publicacion.autor %}
 
-            <a href="{% url 'editar' publicacion.pk %}">
-                Editar publicación
-            </a>
+            <div class="article-actions">
 
-            |
+                <div class="article-actions-heading">
+                    <h3>Administrar publicación</h3>
+                    <p>Como autor, puedes editar o eliminar este contenido.</p>
+                </div>
 
-            <a href="{% url 'eliminar' publicacion.pk %}">
-                Eliminar publicación
-            </a>
+                <div class="article-buttons">
+
+                    <a href="{% url 'editar' publicacion.pk %}"
+                       class="btn btn-primary">
+
+                        <svg width="16" height="16"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="m16 3 5 5-13 13H3v-5Z"/>
+                            <path d="m14 5 5 5"/>
+                        </svg>
+
+                        Editar publicación
+
+                    </a>
+
+                    <a href="{% url 'eliminar' publicacion.pk %}"
+                       class="btn btn-logout">
+
+                        <svg width="16" height="16"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M3 6h18"/>
+                            <path d="M19 6v14H5V6"/>
+                            <path d="M9 6V3h6v3"/>
+                            <path d="M10 10v6"/>
+                            <path d="M14 10v6"/>
+                        </svg>
+
+                        Eliminar publicación
+
+                    </a>
+
+                </div>
+
+            </div>
 
         {% endif %}
 
     </article>
 
-    <hr>
-
-    <a href="{% url 'inicio' %}">Volver a las publicaciones</a>
+</section>
 
 {% endblock %}

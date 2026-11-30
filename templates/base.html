@@ -1,4 +1,6 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,64 +9,115 @@
 
     <title>{% block titulo %}Nuestro Blog{% endblock %}</title>
 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
     {% block estilos %}{% endblock %}
 </head>
 <body>
 
-    <header>
-        <h1>Nuestro Blog</h1>
-        <p>Un espacio para compartir ideas y conocimientos.</p>
+    <header class="site-header">
 
-        <nav>
-            <a href="{% url 'inicio' %}">Inicio</a>
+        <div class="header-container">
 
-            |
+            <div class="brand">
 
-            <a href="{% url 'acerca_de_mi' %}">Acerca de mí</a>
+                <a href="{% url 'inicio' %}" class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 7v14"/>
+                        <path d="M3 4h4a5 5 0 0 1 5 5v12a5 5 0 0 0-5-5H3z"/>
+                        <path d="M21 4h-4a5 5 0 0 0-5 5v12a5 5 0 0 1 5-5h4z"/>
+                    </svg>
+                    <span class="sr-only">Ir al inicio</span>
+                </a>
 
-            {% if user.is_authenticated %}
+                <div class="brand-text">
+                    <h1>Nuestro Blog</h1>
+                    <p>Un espacio para compartir ideas y conocimientos.</p>
+                </div>
 
-                |
+            </div>
 
-                <a href="{% url 'crear' %}">Crear publicación</a>
+            <nav class="main-nav" aria-label="Navegación principal">
 
-                |
+                <div class="nav-links">
 
-                <a href="{% url 'perfil' %}">Mi perfil</a>
+                    <a href="{% url 'inicio' %}" class="nav-link">
+                        Inicio
+                    </a>
 
-                <p>¡Bienvenido, {{ user.username }}!</p>
+                    <a href="{% url 'acerca_de_mi' %}" class="nav-link">
+                        Acerca de mí
+                    </a>
 
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button type="submit">Cerrar sesión</button>
-                </form>
+                    {% if user.is_authenticated %}
 
-            {% else %}
+                        <a href="{% url 'perfil' %}" class="nav-link">
+                            Mi perfil
+                        </a>
 
-                |
+                        <a href="{% url 'crear' %}" class="btn btn-primary">
+                            + Crear publicación
+                        </a>
 
-                <a href="{% url 'login' %}">Iniciar sesión</a>
+                    {% else %}
 
-                |
+                        <a href="{% url 'login' %}" class="nav-link">
+                            Iniciar sesión
+                        </a>
 
-                <a href="{% url 'registrar' %}">Registrarse</a>
+                        <a href="{% url 'registrar' %}" class="btn btn-primary">
+                            Registrarse
+                        </a>
 
-            {% endif %}
-        </nav>
+                    {% endif %}
+
+                </div>
+
+                {% if user.is_authenticated %}
+
+                    <div class="user-actions">
+
+                        <span class="user-greeting">
+                            ¡Bienvenido, {{ user.username }}!
+                        </span>
+
+                        <form method="post"
+                              action="{% url 'logout' %}"
+                              class="logout-form">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn btn-logout">
+                                Cerrar sesión
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
     </header>
 
-    <hr>
+    <main class="site-main">
 
-    <main>
         {% block contenido %}
         {% endblock %}
+
     </main>
 
-    <hr>
+    <footer class="site-footer">
 
-    <footer>
         <p>Proyecto final Python - Coderhouse</p>
         <p>Nuestro Blog | Desarrollado con Python y Django</p>
+
     </footer>
 
     {% block scripts %}{% endblock %}

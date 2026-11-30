@@ -105,10 +105,15 @@ USE_I18N = True
 USE_TZ = True
 
 
+
 # Archivos estáticos: CSS, JavaScript e imágenes de diseño
 STATIC_URL = "/static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 
 # Archivos multimedia cargados por los usuarios
@@ -119,6 +124,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # Tipo de identificador automático
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
 
 # Configuración de autenticación de usuarios
 LOGIN_URL = "login"

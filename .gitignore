@@ -18,6 +18,8 @@ __pycache__/
 # Base de datos local
 db.sqlite3
 db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm
 
 # Archivos multimedia y estáticos generados
 media/
@@ -36,5 +38,7 @@ Thumbs.db
 /post_test.py
 /post_interactivo.py
 
-# Imagen de prueba ubicada en la raíz
+# Imágenes de prueba ubicadas en la raíz
 /3f90d56239f8c64af01b8a7a95a35e23.jpg
+/Rafayel.jpg
+/images.jpg
